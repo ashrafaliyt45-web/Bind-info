@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ASHRAF ALI • BIND SUITE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Bebas+Neue&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold: #FFD700;
+            --gold-2: #FFA500;
+            --gold-dim: rgba(255,215,0,0.10);
+            --gold-border: rgba(255,215,0,0.22);
+            --gold-border-strong: rgba(255,215,0,0.45);
+            --bg: #060810;
+            --bg-1: #090c17;
+            --bg-2: #0d1120;
+            --bg-3: #111526;
+            --text: #e8eeff;
+            --text-muted: #7880a8;
+            --green: #00e676;
+            --red: #ff4d6d;
+            --blue: #4da6ff;
+            --cyan: #00e5ff;
+            --nav-w: 260px;
+            --radius: 14px;
+            --radius-sm: 9px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ─── AMBIENT ─── */
+        .bg-ambient {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none;
+            background:
+                radial-gradient(ellipse 70% 50% at 10% 10%, rgba(255,215,0,0.055) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 70% at 90% 90%, rgba(77,166,255,0.04) 0%, transparent 60%),
+                radial-gradient(ellipse 120% 100% at 50% 50%, #0a0d1c 0%, #060810 100%);
+        }
+        .grid-bg {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.025;
+            background-image: linear-gradient(rgba(255,215,0,0.3) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,215,0,0.3) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* ─── SIDEBAR ─── */
+        .sidebar {
+            width: var(--nav-w);
+            background: linear-gradient(180deg, rgba(9,11,22,0.99) 0%, rgba(6,8,14,0.99) 100%);
+            border-right: 1px solid var(--gold-border);
+            height: 100vh;
+            position: fixed; left: 0; top: 0;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+            backdrop-filter: blur(24px);
+        }
+
+        /* LOGO area */
+        .sidebar-logo {
+            padding: 20px 18px 16px;
+            border-bottom: 1px solid var(--gold-border);
+            display: flex; flex-direction: column; gap: 14px;
+        }
+        .logo-row {
+            display: flex; align-items: center; gap: 11px;
+        }
+        .logo-img {
+            width: 42px; height: 42px; border-radius: 11px;
+            object-fit: cover;
+            border: 2px solid rgba(255,215,0,0.35);
+            box-shadow: 0 0 18px rgba(255,215,0,0.25);
+        }
+        .logo-text .brand {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.25rem; color: var(--gold); letter-spacing: 2px; line-height: 1;
+        }
+        .logo-text .tagline {
+            font-size: 0.6rem; color: var(--text-muted); letter-spacing: 2.5px; text-transform: uppercase;
+        }
+
+        /* socials */
+        .social-bar {
+            display: flex; gap: 6px;
+        }
+        .social-btn {
+            flex: 1; display: flex; align-items: center; justify-content: center;
+            gap: 5px; padding: 7px 4px;
+            border-radius: 8px; border: 1px solid var(--gold-border);
+            background: var(--gold-dim); color: var(--text-muted);
+            font-size: 0.6rem; text-decoration: none;
+            transition: all 0.2s; font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.5px;
+        }
+        .social-btn i { font-size: 0.75rem; }
+        .social-btn:hover { background: rgba(255,215,0,0.15); border-color: var(--gold); color: var(--gold); }
+        .social-btn.yt:hover { background: rgba(255,0,0,0.12); border-color: #ff4444; color: #ff6666; }
+        .social-btn.ig:hover { background: rgba(200,100,255,0.12); border-color: #cc55ff; color: #cc55ff; }
+        .social-btn.tg:hover { background: rgba(0,136,204,0.12); border-color: #0088cc; color: #0088cc; }
+        .social-btn.wa:hover { background: rgba(37,211,102,0.12); border-color: #25d366; color: #25d366; }
+
+        /* server badge */
+        .server-badge {
+            margin: 0 18px 14px;
+            display: flex; align-items: center; gap: 8px;
+            background: var(--bg-3); border: 1px solid var(--gold-border);
+            border-radius: 9px; padding: 8px 13px;
+            font-size: 0.68rem; font-family: 'JetBrains Mono', monospace;
+        }
+        .pulse { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+        .pulse.online { background: var(--green); box-shadow: 0 0 8px var(--green); animation: blink 2s infinite; }
+        .pulse.offline { background: var(--red); box-shadow: 0 0 8px var(--red); }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+        /* nav */
+        .sidebar-nav { flex: 1; padding: 10px 12px; overflow-y: auto; }
+        .nav-group-label {
+            font-size: 0.52rem; color: rgba(255,215,0,0.45);
+            letter-spacing: 3px; text-transform: uppercase; font-weight: 700;
+            padding: 0 8px; margin: 16px 0 6px;
+        }
+        .nav-item {
+            display: flex; align-items: center; gap: 11px;
+            padding: 10px 12px; border-radius: 10px;
+            color: var(--text-muted); cursor: pointer; font-size: 0.8rem; font-weight: 600;
+            transition: all 0.2s; margin-bottom: 2px; position: relative;
+            border: 1px solid transparent;
+        }
+        .nav-item i { width: 17px; text-align: center; font-size: 0.82rem; color: rgba(255,215,0,0.4); transition: color 0.2s; }
+        .nav-badge { margin-left: auto; font-size: 0.5rem; padding: 2px 7px; border-radius: 20px; background: var(--gold-dim); color: var(--gold); letter-spacing: 1px; }
+        .nav-item:hover { background: rgba(255,215,0,0.06); color: var(--text); border-color: var(--gold-border); }
+        .nav-item:hover i { color: var(--gold); }
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(255,215,0,0.11), rgba(255,215,0,0.03));
+            color: var(--gold); border-color: var(--gold-border);
+        }
+        .nav-item.active i { color: var(--gold); }
+        .nav-item.active::before {
+            content: ''; position: absolute; left: 0; top: 18%; bottom: 18%;
+            width: 3px; border-radius: 0 3px 3px 0;
+            background: linear-gradient(180deg, var(--gold), var(--gold-2));
+        }
+
+        /* footer */
+        .sidebar-footer {
+            padding: 14px 18px;
+            border-top: 1px solid var(--gold-border);
+            font-size: 0.62rem; color: var(--text-muted); line-height: 1.7;
+            text-align: center;
+        }
+        .sidebar-footer span { color: var(--gold); }
+
+        /* ─── MAIN ─── */
+        .main { flex: 1; margin-left: var(--nav-w); min-height: 100vh; position: relative; z-index: 1; }
+
+        /* topbar */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(6,8,16,0.88); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gold-border);
+            padding: 0 30px; height: 56px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .topbar-left { display: flex; align-items: center; gap: 12px; }
+        .topbar-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem; font-weight: 700; color: var(--text-muted); letter-spacing: 1px;
+        }
+        .topbar-title em { color: var(--gold); font-style: normal; }
+        .topbar-right { display: flex; align-items: center; gap: 10px; }
+        .topbar-clock {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+            color: var(--text-muted); letter-spacing: 1px;
+            padding: 5px 10px; border-radius: 7px;
+            background: var(--bg-2); border: 1px solid var(--gold-border);
+        }
+
+        /* content */
+        .content-area { padding: 26px 28px; max-width: 800px; }
+
+        /* page header */
+        .page-header { margin-bottom: 24px; }
+        .page-eyebrow {
+            font-size: 0.56rem; letter-spacing: 4px; text-transform: uppercase;
+            color: rgba(255,215,0,0.5); margin-bottom: 7px; font-family: 'JetBrains Mono', monospace;
+        }
+        .page-header h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem; font-weight: 400; color: var(--text);
+            line-height: 1; margin-bottom: 6px; letter-spacing: 2px;
+        }
+        .page-header h1 em { color: var(--gold); font-style: normal; }
+        .page-header p { font-size: 0.78rem; color: var(--text-muted); max-width: 480px; line-height: 1.6; }
+
+        /* global token */
+        .token-bar {
+            background: var(--bg-2); border: 1px solid var(--gold-border);
+            border-radius: var(--radius); padding: 12px 16px; margin-bottom: 22px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .token-bar-label {
+            font-size: 0.56rem; letter-spacing: 2px; text-transform: uppercase;
+            color: var(--gold); font-family: 'JetBrains Mono', monospace;
+            white-space: nowrap; flex-shrink: 0;
+        }
+        .token-bar input {
+            flex: 1; background: transparent; border: none; outline: none;
+            color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+        }
+        .token-bar input::placeholder { color: #2a3050; }
+        .token-bar i { color: var(--gold); font-size: 0.85rem; flex-shrink: 0; }
+
+        /* cards */
+        .card {
+            background: var(--bg-2); border: 1px solid var(--gold-border);
+            border-radius: var(--radius); margin-bottom: 16px; overflow: hidden;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+        .card:hover { border-color: rgba(255,215,0,0.38); box-shadow: 0 4px 30px rgba(255,215,0,0.05); }
+
+        .card-head {
+            padding: 16px 20px 12px;
+            border-bottom: 1px solid var(--gold-border);
+            display: flex; align-items: center; gap: 12px;
+        }
+        .card-icon {
+            width: 34px; height: 34px;
+            background: var(--gold-dim); border: 1px solid var(--gold-border);
+            border-radius: 9px; display: flex; align-items: center; justify-content: center;
+            color: var(--gold); font-size: 0.9rem; flex-shrink: 0;
+        }
+        .card-title { font-family: 'Rajdhani', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--text); }
+        .card-sub { font-size: 0.63rem; color: var(--text-muted); margin-top: 1px; }
+        .card-body { padding: 18px 20px; }
+
+        /* fields */
+        .field { margin-bottom: 13px; }
+        .field label {
+            display: block; font-size: 0.58rem; letter-spacing: 2px;
+            text-transform: uppercase; color: rgba(255,215,0,0.55);
+            margin-bottom: 7px; font-family: 'JetBrains Mono', monospace;
+        }
+        .field-wrap { position: relative; }
+        .field-icon {
+            position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+            color: rgba(255,215,0,0.4); font-size: 0.78rem; pointer-events: none;
+        }
+        .inp {
+            width: 100%; background: var(--bg-3);
+            border: 1px solid var(--gold-border); border-radius: var(--radius-sm);
+            padding: 11px 13px 11px 38px;
+            color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+            transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+        }
+        .inp::placeholder { color: #252d44; }
+        .inp:focus { border-color: rgba(255,215,0,0.5); box-shadow: 0 0 0 3px rgba(255,215,0,0.07); }
+        .inp.no-icon { padding-left: 13px; }
+
+        /* info tag */
+        .info-tag {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.6rem; font-family: 'JetBrains Mono', monospace;
+            color: var(--text-muted); background: var(--bg-3);
+            border: 1px solid var(--gold-border); border-radius: 6px;
+            padding: 5px 10px; margin-bottom: 14px;
+        }
+        .info-tag i { color: rgba(255,215,0,0.5); }
+
+        /* divider */
+        .divider {
+            display: flex; align-items: center; gap: 12px;
+            margin: 16px 0; font-size: 0.56rem; color: var(--text-muted);
+            letter-spacing: 2.5px; text-transform: uppercase;
+        }
+        .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--gold-border); }
+
+        /* buttons */
+        .btn-row { display: grid; gap: 9px; margin-top: 6px; }
+        .btn-row.c2 { grid-template-columns: 1fr 1fr; }
+        .btn-row.c3 { grid-template-columns: 1fr 1fr 1fr; }
+
+        .btn {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid;
+            font-family: 'Rajdhani', sans-serif; font-size: 0.78rem; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer;
+            transition: all 0.2s; position: relative; overflow: hidden;
+        }
+        .btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.06), transparent); opacity: 0; transition: opacity 0.2s; }
+        .btn:hover::after { opacity: 1; }
+        .btn:active { transform: scale(0.97); }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #7a5510, var(--gold));
+            border-color: rgba(255,215,0,0.6); color: #000; font-weight: 800;
+            box-shadow: 0 3px 18px rgba(255,215,0,0.18);
+        }
+        .btn-gold:hover { box-shadow: 0 5px 28px rgba(255,215,0,0.32); }
+
+        .btn-ghost {
+            background: transparent; border-color: var(--gold-border); color: var(--text-muted);
+        }
+        .btn-ghost:hover { background: var(--gold-dim); border-color: rgba(255,215,0,0.4); color: var(--gold); }
+
+        .btn-danger {
+            background: rgba(255,77,109,0.08); border-color: rgba(255,77,109,0.25); color: var(--red);
+        }
+        .btn-danger:hover { background: rgba(255,77,109,0.16); border-color: rgba(255,77,109,0.55); }
+
+        .btn-info {
+            background: rgba(0,229,255,0.07); border-color: rgba(0,229,255,0.22); color: var(--cyan);
+        }
+        .btn-info:hover { background: rgba(0,229,255,0.14); border-color: rgba(0,229,255,0.5); }
+
+        /* result panel */
+        #result-panel {
+            background: var(--bg-2); border: 1px solid var(--gold-border);
+            border-radius: var(--radius); overflow: hidden;
+            margin-top: 20px; display: none;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+        .result-head {
+            padding: 11px 18px; border-bottom: 1px solid var(--gold-border);
+            display: flex; align-items: center; justify-content: space-between;
+            background: rgba(0,0,0,0.25);
+        }
+        .result-label-wrap {
+            font-size: 0.58rem; letter-spacing: 2.5px; text-transform: uppercase;
+            color: rgba(255,215,0,0.55); font-family: 'JetBrains Mono', monospace;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .rdot { width: 6px; height: 6px; border-radius: 50%; }
+        .rdot.ok { background: var(--green); box-shadow: 0 0 6px var(--green); }
+        .rdot.err { background: var(--red); box-shadow: 0 0 6px var(--red); }
+        .rdot.wait { background: var(--gold); animation: blink 1s infinite; }
+
+        .result-copy {
+            background: none; border: none; cursor: pointer;
+            color: var(--text-muted); font-size: 0.75rem; padding: 4px 9px;
+            border-radius: 6px; transition: all 0.2s;
+        }
+        .result-copy:hover { color: var(--gold); background: var(--gold-dim); }
+
+        .result-body {
+            padding: 16px 18px; overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; line-height: 1.75;
+            max-height: 310px; overflow-y: auto;
+        }
+        .result-body pre { white-space: pre-wrap; word-break: break-all; }
+        .jkey { color: rgba(255,215,0,0.7); }
+        .jstr { color: #7ee8a2; }
+        .jnum { color: var(--blue); }
+        .jbool { color: #ffab70; }
+        .jnull { color: var(--text-muted); }
+        .jerr { color: var(--red); }
+        .wait-msg { color: var(--text-muted); display: flex; align-items: center; gap: 10px; }
+        .spinner { width: 14px; height: 14px; border: 2px solid var(--gold-border); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* section */
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.22s ease; }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+
+        /* scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.18); border-radius: 10px; }
+
+        /* overlay */
+        .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 150; backdrop-filter: blur(4px); }
+        .overlay.show { display: block; }
+
+        /* FAB */
+        .fab {
+            display: none; position: fixed; bottom: 22px; right: 22px;
+            width: 50px; height: 50px; border-radius: 50%;
+            background: linear-gradient(135deg, #6b4710, var(--gold));
+            align-items: center; justify-content: center;
+            color: #000; font-size: 1.1rem; cursor: pointer;
+            box-shadow: 0 6px 22px rgba(255,215,0,0.35); z-index: 300;
+            border: none; transition: all 0.2s;
+        }
+        .fab:hover { transform: scale(1.08); }
+
+        /* Step flow (bind guide) */
+        .step-flow { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+        .step-item {
+            display: flex; gap: 13px; align-items: flex-start;
+            padding: 13px 15px; background: var(--bg-3); border: 1px solid var(--gold-border);
+            border-radius: var(--radius-sm);
+        }
+        .step-num {
+            min-width: 26px; height: 26px; border-radius: 50%;
+            background: linear-gradient(135deg, #6b4710, var(--gold));
+            color: #000; font-size: 0.7rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; font-family: 'Rajdhani', sans-serif;
+        }
+        .step-content .step-title { font-size: 0.82rem; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+        .step-content .step-desc { font-size: 0.72rem; color: var(--text-muted); line-height: 1.55; }
+        .step-content .step-desc code {
+            background: var(--bg-2); border: 1px solid var(--gold-border);
+            padding: 1px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem; color: var(--gold);
+        }
+
+        /* accordion guide */
+        .guide-accordion {
+            margin-top: 20px; border: 1px solid var(--gold-border); border-radius: var(--radius);
+            overflow: hidden;
+        }
+        .guide-accordion-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 14px 18px; cursor: pointer;
+            background: linear-gradient(90deg, rgba(255,215,0,0.06), transparent);
+            user-select: none; transition: background 0.2s;
+        }
+        .guide-accordion-header:hover { background: linear-gradient(90deg, rgba(255,215,0,0.1), transparent); }
+        .guide-title-row { display: flex; align-items: center; gap: 10px; }
+        .guide-title-row i { color: var(--gold); font-size: 0.9rem; }
+        .guide-title { font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text); letter-spacing: 0.5px; }
+        .guide-subtitle { font-size: 0.63rem; color: var(--text-muted); margin-top: 2px; }
+        .guide-chevron { color: var(--gold); font-size: 0.8rem; transition: transform 0.25s; }
+        .guide-chevron.open { transform: rotate(180deg); }
+        .guide-body { display: none; padding: 0 18px 18px; border-top: 1px solid var(--gold-border); }
+        .guide-body.open { display: block; animation: fadeIn 0.2s ease; }
+
+        .guide-tabs { display: flex; gap: 6px; margin: 14px 0 12px; }
+        .guide-tab {
+            padding: 7px 14px; border-radius: 8px; border: 1px solid var(--gold-border);
+            font-size: 0.72rem; font-weight: 700; cursor: pointer; font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 1px; text-transform: uppercase; transition: all 0.2s;
+            background: transparent; color: var(--text-muted);
+        }
+        .guide-tab.active { background: linear-gradient(135deg, #6b4710, var(--gold)); color: #000; border-color: var(--gold); }
+        .guide-tab:not(.active):hover { background: var(--gold-dim); color: var(--gold); }
+
+        .guide-content { display: none; }
+        .guide-content.active { display: block; animation: fadeIn 0.2s ease; }
+
+        .guide-note {
+            background: rgba(255,215,0,0.07); border: 1px solid rgba(255,215,0,0.22);
+            border-left: 3px solid var(--gold); border-radius: 8px;
+            padding: 10px 14px; font-size: 0.72rem; color: var(--text-muted); line-height: 1.6;
+            margin-top: 12px;
+        }
+        .guide-note strong { color: var(--gold); }
+
+        /* status row */
+        .status-row { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); flex-shrink: 0; }
+
+        /* mobile */
+        @media (max-width: 860px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); box-shadow: 20px 0 60px rgba(0,0,0,0.85); }
+            .main { margin-left: 0; }
+            .content-area { padding: 18px 14px; }
+            .topbar { padding: 0 14px; }
+            .fab { display: flex !important; }
+            .topbar-clock { display: none; }
+            .btn-row.c3 { grid-template-columns: 1fr 1fr; }
+            .guide-tabs { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-ambient"></div>
+<div class="grid-bg"></div>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- ═══ SIDEBAR ═══ -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-row">
+            <img class="logo-img" src="https://iili.io/BPC7kVp.jpg" alt="Ashraf Ali Logo" onerror="this.style.display='none'">
+            <div class="logo-text">
+                <div class="brand">BIND SUITE</div>
+                <div class="tagline">by Ashraf Ali</div>
+            </div>
+        </div>
+        <div class="social-bar">
+            <a class="social-btn yt" href="https://youtube.com/@ashrafaliyt69" target="_blank" title="YouTube"><i class="fab fa-youtube"></i> YT</a>
+            <a class="social-btn ig" href="https://www.instagram.com/ashrafaliyt45" target="_blank" title="Instagram"><i class="fab fa-instagram"></i> IG</a>
+            <a class="social-btn tg" href="https://t.me/Ashrafaliyt69" target="_blank" title="Telegram"><i class="fab fa-telegram"></i> TG</a>
+            <a class="social-btn wa" href="https://wa.me/916207527691" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i> WA</a>
+        </div>
+    </div>
+
+    <div class="server-badge">
+        <div class="pulse offline" id="pulse-dot"></div>
+        <span id="server-status-text" style="color: var(--text-muted)">Checking server...</span>
+    </div>
+
+    <div class="sidebar-nav">
+        <div class="nav-group-label">Account</div>
+        <div class="nav-item active" onclick="switchSection('profile',this)">
+            <i class="fas fa-id-card"></i> Profile & Binds
+            <span class="nav-badge">INFO</span>
+        </div>
+
+        <div class="nav-group-label">Authentication</div>
+        <div class="nav-item" onclick="switchSection('otp',this)">
+            <i class="fas fa-paper-plane"></i> OTP Manager
+        </div>
+        <div class="nav-item" onclick="switchSection('identity',this)">
+            <i class="fas fa-fingerprint"></i> Verify Identity
+        </div>
+        <div class="nav-item" onclick="switchSection('security',this)">
+            <i class="fas fa-shield-halved"></i> Security & Tokens
+        </div>
+
+        <div class="nav-group-label">Binding</div>
+        <div class="nav-item" onclick="switchSection('bind',this)">
+            <i class="fas fa-link"></i> Bind Email
+        </div>
+        <div class="nav-item" onclick="switchSection('unbind',this)">
+            <i class="fas fa-unlink"></i> Unbind
+        </div>
+        <div class="nav-item" onclick="switchSection('rebind',this)">
+            <i class="fas fa-rotate"></i> Rebind / Change Email
+        </div>
+        <div class="nav-item" onclick="switchSection('cancel',this)">
+            <i class="fas fa-ban"></i> Cancel Request
+        </div>
+
+        <div class="nav-group-label">Platforms</div>
+        <div class="nav-item" onclick="switchSection('accounts',this)">
+            <i class="fas fa-layer-group"></i> Bound Accounts
+        </div>
+
+        <div class="nav-group-label">Guide</div>
+        <div class="nav-item" onclick="switchSection('guide',this)">
+            <i class="fas fa-book-open"></i> How To Guide
+            <span class="nav-badge">NEW</span>
+        </div>
+    </div>
+
+    <div class="sidebar-footer">
+        <span>ASHRAF ALI</span> • Bind Suite v3.0<br>
+        Garena Account Security API
+    </div>
+</nav>
+
+<button class="fab" id="fab" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main">
+    <div class="topbar">
+        <div class="topbar-left">
+            <div class="topbar-title"><em>Bind</em> Suite</div>
+        </div>
+        <div class="topbar-right">
+            <div class="topbar-clock" id="clock">00:00:00</div>
+        </div>
+    </div>
+
+    <div class="content-area">
+
+        <!-- GLOBAL TOKEN -->
+        <div class="token-bar">
+            <i class="fas fa-lock"></i>
+            <label class="token-bar-label">Access Token</label>
+            <input type="text" id="global-token" placeholder="Paste your Access Token here (used for all operations)">
+        </div>
+
+        <!-- ═══════════════════════ PROFILE ═══════════════════════ -->
+        <div class="section active" id="sec-profile">
+            <div class="page-header">
+                <div class="page-eyebrow">Account</div>
+                <h1>Profile & <em>Binds</em></h1>
+                <p>View bind status and player information for the current access token.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-icon"><i class="fas fa-id-card"></i></div>
+                    <div>
+                        <div class="card-title">Bind Information</div>
+                        <div class="card-sub">Check current email bind status of account</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-tag"><i class="fas fa-circle-info"></i> Endpoint: /game/account_security/bind:get_bind_info</div>
+                    <div class="btn-row">
+                        <button class="btn btn-gold" onclick="call('bind_info')"><i class="fas fa-id-card"></i> Get Bind Info</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-icon"><i class="fas fa-user-circle"></i></div>
+                    <div>
+                        <div class="card-title">Player Info</div>
+                        <div class="card-sub">Get nickname, account ID and region from token</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="btn-row">
+                        <button class="btn btn-gold" onclick="call('player_info')"><i class="fas fa-user-circle"></i> Fetch Player Info</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════ OTP ═══════════════════════ -->
+        <div class="section" id="sec-otp">
+            <div class="page-header">
+                <div class="page-eyebrow">Authentication</div>
+                <h1>OTP <em>Manager</em></h1>
+                <p>Send and verify one-time passwords for email verification.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-icon"><i class="fas fa-paper-plane"></i></div>
+                    <div>
+                        <div class="card-title">Send OTP</div>
+                        <div class="card-sub">Send verification code to email address</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="field">
+                        <label>Email Address</label>
+                        <div class="field-wrap">
+                            <i class="field-icon fas fa-envelope"></i>
+                            <input class="inp" type="email" id="otp-email" placeholder="example@email.com">
+                        </div>
+                    </div>
+                    <div class="btn-row c2">
+                        <button class="btn btn-gold" onclick="call('send_otp')"><i class="fas fa-paper-plane"></i> Send OTP</button>
+                        <button class="btn btn-ghost" onclick="call('verify_otp')"><i class="fas fa-check-circle"></i> Verify OTP</button>
+                    </div>
+                    <div class="divider">Enter OTP</div>
+                    <div class="field">
+                        <label>OTP Code</label>
+                        <div class="field-wrap">
+                            <i class="field-icon fas fa-key"></i>
+                            <input class="inp" type="text" id="otp-code" placeholder="6-digit OTP code">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════ IDENTITY ═══════════════════════ -->
+        <div class="section" id="sec-identity">
+            <div class="page-header">
+                <div class="page-eyebrow">Authentication</div>
+                <h1>Verify <em>Identity</em></h1>
+                <p>Confirm user identity via OTP or secondary password to get identity token.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-icon"><i class="fas fa-fingerprint"></i></div>
+                    <div>
+                        <div class="card-title">Identity Verification</div>
+                        <div class="card-sub">Use OTP or Security Code — one is required</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="field">
+                        <label>Email</label>
+                        <div class="field-wrap">
+                            <i class="field-icon fas fa-envelope"></i>
+                            <input class="inp" type="email" id="vi-email" placeholder="Bound email address">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>OTP Code (optional)</label>
+                        <div class="field-wrap">
+                            <i class="field-icon fas fa-key"></i>
+                            <input class="inp" type="text" id="vi-otp" placeholder="From email OTP">
+                        </div>
+                    </div>
+                    <div class="divider">OR</div>
+                    <div class="field">
+                        <label>Secondary Password (optional)</label>
+                        <div class="field-wrap">
+                            <i class="field-icon fas fa-lock"></i>
+                            <input class="inp" type="password" id="vi-pass" placeholder="Security code">
+                        </div>
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-gold" onclick="call('verify_identity')"><i class="fas fa-fingerprint"></i> Verify Identity</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════ SECURITY ═══════════════════════ -->
+        <div class="section" id="sec-security">
+            <div class="page-header">
+                <div class="page-eyebrow">Security</div>
+                <h1>Security & <em>Tokens</em></h1>
+                <p>Convert EAT tokens and manage account sessions.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-icon"><i class="fas fa-code-branch"></i></div>
+                    <div>
+                        <div class="card-title">EAT → Access Token</div>
+                        <div class="card-sub">Convert an EAT token to a usable Access Token</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="field">
+                        <label>EAT Token</label>
+                        <div class="field-wrap">
+                            <i class="field-icon fas fa-ticket"></i>
+                            <input class="inp" type="text" id="eat-token" placeholder="Paste EAT token here">
+                        </div>
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-gold" onclick="call('eat_to_token')"><i class="fas fa-arrows-rotate"></i> Convert Token</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-icon"><i class="fas fa-right-from-bracket"></i></div>
+                    <div>
+                        <div class="card-title">Revoke / Logout</div>
+                        <div class="card-sub">Invalidate the current access token session</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-tag"><i class="fas fa-triangle-exclamation"></i> Uses the Global Access Token above.</div>
+                    <div class="btn-row">
+                        <button class="btn btn-danger" onclick="call('revoke_token')"><i class="fas fa-right-from-bracket"></i> Revoke Token</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════ BIND ═══════════════════════ -->
+        <div class="section" id="sec-bind">
+            <div class="page-header">
+                <div class="page-eyebrow">Binding</div>
+                <h1>Bind <em>Email</em></h1>
+                <p>Link a new email address to the Garena account as security backup.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-icon"><i class="fas fa-link"></i></div>
+                    <div>
+                        <div class="card-title">Create Bind Request</div>
+                        <div class="card-sub">Bind a new email — verifier token required</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-tag"><i class="fas fa-circle-info"></i> Get verifier token from OTP Manager → Verify OTP first.</div>
+                    <div class="field">
+                        <label>Email to Bind</label>
+                        <div class="field-wrap">
+                            <i class="field-icon fas fa-envelope"></i>
+                            <input class="inp" type="email" id="bind-email" placeholder="New email to bind">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Verifier Token</label>
+                        <div class="field-wrap">
+                            <i class="field-icon fas fa-certificate"></i>
+                            <input class="inp" type="text" id="bind-verifier" placeholder="Token from OTP verification">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Secondary Password</label>
+                        <div class="field-wrap">
+                            <i class="field-icon fas fa-lock"></i>
+                            <input class="inp" type="password" id="bind-pass" placeholder="Set a security password">
+                        </div>
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-gold" onclick="call('create_bind_request')"><i class="fas fa-link"></i> Bind Email</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════ UNBIND ═══════════════════════ -->
+        <div class="section" id="sec-unbind">
+            <div class="page-header">
+                <div class="page-eyebrow">Binding</div>
+                <h1>Unbind <em>Account</em></h1>
+                <p>Remove the email binding from the current account using an identity token.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-icon"><i class="fas fa-unlink"></i></div>
+                    <div>
+                        <div class="card-title">Create Unbind Request</div>
+                        <div class="card-sub">Remove email binding — requires identity token</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-tag"><i class="fas fa-circle-info"></i> Get identity token from Verify Identity first.</div>
+                    <div class="field">
+                        <label>Identity Token</label>
+                        <div class="field-wrap">
+                            <i class="field-icon fas fa-id-badge"></i>
+                            <input class="inp" type="text" id="unbind-identity" placeholder="Identity token from verification">
+                        </div>
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-danger" onclick="call('create_unbind_request')"><i class="fas fa-unlink"></i> Unbind Email</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════ REBIND ═══════════════════════ -->
+        <div class="section" id="sec-rebind">
+            <div class="page-header">
+                <div class="page-eyebrow">Binding</div>
+                <h1>Rebind / <em>Change Email</em></h1>
+                <p>Change the bound email by verifying old identity and binding a new email.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-icon"><i class="fas fa-rotate"></i></div>
+                    <div>
+                        <div class="card-title">Create Rebind Request</div>
+                        <div class="card-sub">Switch to a new email — identity token + new verifier needed</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-tag"><i class="fas fa-circle-info"></i> Verify old identity first, then get new email verifier token.</div>
+                    <div class="field">
+                        <label>Identity Token (old email)</label>
+                        <div class="field-wrap">
+                            <i class="field-icon fas fa-id-badge"></i>
+                            <input class="inp" type="text" id="rebind-identity" placeholder="From old identity verification">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>New Email to Bind</label>
+                        <div class="field-wrap">
+                            <i class="field-icon fas fa-envelope"></i>
+                            <input class="inp" type="email" id="rebind-email" placeholder="New email address">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>New Verifier Token</label>
+                        <div class="field-wrap">
+                            <i class="field-icon fas fa-certificate"></i>
+                            <input class="inp" type="text" id="rebind-verifier" placeholder="From new email OTP verification">
+                        </div>
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-gold" onclick="call('create_rebind_request')"><i class="fas fa-rotate"></i> Rebind Email</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════ CANCEL ═══════════════════════ -->
+        <div class="section" id="sec-cancel">
+            <div class="page-header">
+                <div class="page-eyebrow">Binding</div>
+                <h1>Cancel <em>Request</em></h1>
+                <p>Cancel any pending bind or unbind request for the account.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-icon"><i class="fas fa-ban"></i></div>
+                    <div>
+                        <div class="card-title">Cancel Pending Request</div>
+                        <div class="card-sub">Abort any active bind or unbind operation</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-tag"><i class="fas fa-triangle-exclamation"></i> Uses the Global Access Token above. This action cannot be undone.</div>
+                    <div class="btn-row">
+                        <button class="btn btn-danger" onclick="call('cancel_request')"><i class="fas fa-ban"></i> Cancel Request</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════ ACCOUNTS ═══════════════════════ -->
+        <div class="section" id="sec-accounts">
+            <div class="page-header">
+                <div class="page-eyebrow">Platforms</div>
+                <h1>Bound <em>Accounts</em></h1>
+                <p>View all platform connections linked to the current account.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+                    <div>
+                        <div class="card-title">Platform Connections</div>
+                        <div class="card-sub">Fetch all linked platforms (Facebook, Google, Apple...)</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-tag"><i class="fas fa-circle-info"></i> Endpoint: /bind/app/platform/info/get</div>
+                    <div class="btn-row">
+                        <button class="btn btn-gold" onclick="call('bound_accounts')"><i class="fas fa-layer-group"></i> Fetch Bound Accounts</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════ GUIDE ═══════════════════════ -->
+        <div class="section" id="sec-guide">
+            <div class="page-header">
+                <div class="page-eyebrow">Documentation</div>
+                <h1>How To <em>Guide</em></h1>
+                <p>Step-by-step instructions for Bind, Unbind, and Rebind operations.</p>
+            </div>
+
+            <!-- BIND GUIDE -->
+            <div class="guide-accordion">
+                <div class="guide-accordion-header" onclick="toggleGuide('bind-guide')">
+                    <div>
+                        <div class="guide-title-row"><i class="fas fa-link"></i> <div class="guide-title">Bind / Unbind / Rebind — Complete Guide</div></div>
+                        <div class="guide-subtitle">Learn how to bind email, unbind, and change email step by step</div>
+                    </div>
+                    <i class="fas fa-chevron-down guide-chevron" id="chevron-bind-guide"></i>
+                </div>
+                <div class="guide-body" id="body-bind-guide">
+
+                    <div class="guide-tabs">
+                        <button class="guide-tab active" onclick="switchGuideTab('bind-t', this)">📎 Bind</button>
+                        <button class="guide-tab" onclick="switchGuideTab('unbind-t', this)">🔓 Unbind</button>
+                        <button class="guide-tab" onclick="switchGuideTab('rebind-t', this)">🔄 Rebind</button>
+                    </div>
+
+                    <!-- BIND TAB -->
+                    <div class="guide-content active" id="tab-bind-t">
+                        <div class="step-flow">
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <div class="step-title">Get Your Access Token</div>
+                                    <div class="step-desc">Paste your Garena <code>access_token</code> in the <strong>Global Token Bar</strong> at the top. This token is required for all operations.</div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <div class="step-title">Send OTP to New Email</div>
+                                    <div class="step-desc">Go to <strong>OTP Manager</strong>. Enter the email you want to bind and click <strong>Send OTP</strong>. An OTP will be sent to that email.</div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <div class="step-title">Verify the OTP</div>
+                                    <div class="step-desc">Enter the same email and the OTP code received. Click <strong>Verify OTP</strong>. You'll receive a <code>verifier_token</code> in the response — copy it.</div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">4</div>
+                                <div class="step-content">
+                                    <div class="step-title">Create Bind Request</div>
+                                    <div class="step-desc">Go to <strong>Bind Email</strong>. Enter the email, paste the <code>verifier_token</code> you copied, and set a <code>secondary_password</code>. Click <strong>Bind Email</strong>.</div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">5</div>
+                                <div class="step-content">
+                                    <div class="step-title">Done! ✅</div>
+                                    <div class="step-desc">Email is now bound to your account. You can verify from <strong>Profile & Binds</strong> section.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="guide-note"><strong>⚠️ Note:</strong> The <code>verifier_token</code> expires quickly. Complete the bind request immediately after verifying the OTP.</div>
+                    </div>
+
+                    <!-- UNBIND TAB -->
+                    <div class="guide-content" id="tab-unbind-t">
+                        <div class="step-flow">
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <div class="step-title">Get Your Access Token</div>
+                                    <div class="step-desc">Paste your Garena <code>access_token</code> in the <strong>Global Token Bar</strong> at the top.</div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <div class="step-title">Send OTP to Bound Email</div>
+                                    <div class="step-desc">Go to <strong>OTP Manager</strong>. Enter your currently bound email and click <strong>Send OTP</strong>.</div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <div class="step-title">Verify Identity</div>
+                                    <div class="step-desc">Go to <strong>Verify Identity</strong>. Enter your bound email and the OTP code. Click <strong>Verify Identity</strong>. Copy the <code>identity_token</code> from the response.</div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">4</div>
+                                <div class="step-content">
+                                    <div class="step-title">Create Unbind Request</div>
+                                    <div class="step-desc">Go to <strong>Unbind</strong>. Paste the <code>identity_token</code> and click <strong>Unbind Email</strong>. Email will be removed from account.</div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">5</div>
+                                <div class="step-content">
+                                    <div class="step-title">Done! ✅</div>
+                                    <div class="step-desc">Email binding removed. Account is now without email security. Consider rebinding a new email immediately.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="guide-note"><strong>⚠️ Note:</strong> Unbinding removes your account's email security. Your account will be at higher risk without an email bound. Immediately rebind a new email if needed.</div>
+                    </div>
+
+                    <!-- REBIND TAB -->
+                    <div class="guide-content" id="tab-rebind-t">
+                        <div class="step-flow">
+                            <div class="step-item">
+                                <div class="step-num">1</div>
+                                <div class="step-content">
+                                    <div class="step-title">Get Your Access Token</div>
+                                    <div class="step-desc">Paste your Garena <code>access_token</code> in the <strong>Global Token Bar</strong> at the top.</div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">2</div>
+                                <div class="step-content">
+                                    <div class="step-title">Verify Old Email Identity</div>
+                                    <div class="step-desc">Go to <strong>OTP Manager</strong>, send OTP to your <strong>old bound email</strong>. Then go to <strong>Verify Identity</strong>, verify with that OTP. Copy the <code>identity_token</code> from response.</div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">3</div>
+                                <div class="step-content">
+                                    <div class="step-title">Verify New Email</div>
+                                    <div class="step-desc">Go back to <strong>OTP Manager</strong>, send OTP to your <strong>new email</strong>. Enter that OTP and click <strong>Verify OTP</strong>. Copy the <code>verifier_token</code> from response.</div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">4</div>
+                                <div class="step-content">
+                                    <div class="step-title">Create Rebind Request</div>
+                                    <div class="step-desc">Go to <strong>Rebind / Change Email</strong>. Paste the <code>identity_token</code> (old email), enter the new email, and paste the <code>verifier_token</code> (new email). Click <strong>Rebind Email</strong>.</div>
+                                </div>
+                            </div>
+                            <div class="step-item">
+                                <div class="step-num">5</div>
+                                <div class="step-content">
+                                    <div class="step-title">Done! ✅</div>
+                                    <div class="step-desc">Email changed successfully! Verify from <strong>Profile & Binds</strong> section to confirm new binding.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="guide-note"><strong>💡 Tip:</strong> Rebind = Unbind old + Bind new, done in a single request. You need tokens from <strong>both</strong> the old email (identity_token) and new email (verifier_token).</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Reference Card -->
+            <div class="card" style="margin-top: 16px;">
+                <div class="card-head">
+                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                    <div>
+                        <div class="card-title">Quick Token Reference</div>
+                        <div class="card-sub">What each token does and where to get it</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="step-flow">
+                        <div class="step-item">
+                            <div class="step-num" style="background: linear-gradient(135deg,#004488,#4da6ff); color:#fff; font-size:0.65rem;">AT</div>
+                            <div class="step-content">
+                                <div class="step-title">Access Token</div>
+                                <div class="step-desc">Your main Garena login token. Required for all API calls. Get from Garena login or EAT converter.</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num" style="background: linear-gradient(135deg,#004422,#00e676); color:#000; font-size:0.65rem;">VT</div>
+                            <div class="step-content">
+                                <div class="step-title">Verifier Token</div>
+                                <div class="step-desc">Proves you own an email. Get by sending OTP to email → entering OTP → Verify OTP gives this token.</div>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-num" style="background: linear-gradient(135deg,#550022,#ff4d6d); color:#fff; font-size:0.65rem;">IT</div>
+                            <div class="step-content">
+                                <div class="step-title">Identity Token</div>
+                                <div class="step-desc">Proves you are the account owner. Get from Verify Identity section using bound email + OTP.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT PANEL -->
+        <div id="result-panel">
+            <div class="result-head">
+                <div class="result-label-wrap">
+                    <div class="rdot wait" id="rdot"></div>
+                    <span id="rlabel">Response</span>
+                </div>
+                <button class="result-copy" onclick="copyResult()" title="Copy JSON"><i class="fas fa-copy"></i></button>
+            </div>
+            <div class="result-body" id="rbody"></div>
+        </div>
+
+    </div><!-- /content-area -->
+</div><!-- /main -->
+
+<script>
+    const API = "http://localhost:5000/api";
+    let lastJSON = null;
+
+    /* Clock */
+    function tick() {
+        document.getElementById('clock').textContent =
+            new Date().toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+    }
+    setInterval(tick, 1000); tick();
+
+    /* Section switch */
+    function switchSection(id, el) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        document.getElementById('sec-' + id).classList.add('active');
+        el.classList.add('active');
+        if (window.innerWidth < 860) closeSidebar();
+    }
+
+    /* Sidebar */
+    function toggleSidebar() {
+        const s = document.getElementById('sidebar');
+        const o = document.getElementById('overlay');
+        const open = s.classList.toggle('open');
+        o.classList.toggle('show', open);
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+    }
+
+    /* Health check */
+    async function checkHealth() {
+        const dot = document.getElementById('pulse-dot');
+        const txt = document.getElementById('server-status-text');
+        try {
+            const r = await fetch(`${API}/health`, {signal: AbortSignal.timeout(4000)});
+            if (r.ok) {
+                dot.className = 'pulse online';
+                txt.style.color = 'var(--green)';
+                txt.textContent = 'Server Online';
+            } else throw new Error();
+        } catch {
+            dot.className = 'pulse offline';
+            txt.style.color = 'var(--red)';
+            txt.textContent = 'Server Offline';
+        }
+    }
+    setInterval(checkHealth, 6000); checkHealth();
+
+    /* JSON coloring */
+    function colorJSON(obj) {
+        const s = JSON.stringify(obj, null, 2);
+        return s.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, m => {
+            if (/^"/.test(m)) return /:$/.test(m) ? `<span class="jkey">${m}</span>` : `<span class="jstr">${m}</span>`;
+            if (/true|false/.test(m)) return `<span class="jbool">${m}</span>`;
+            if (/null/.test(m)) return `<span class="jnull">${m}</span>`;
+            return `<span class="jnum">${m}</span>`;
+        });
+    }
+
+    function showResult(state, content) {
+        const panel = document.getElementById('result-panel');
+        const dot = document.getElementById('rdot');
+        const label = document.getElementById('rlabel');
+        const body = document.getElementById('rbody');
+        panel.style.display = 'block';
+
+        if (state === 'loading') {
+            dot.className = 'rdot wait';
+            label.textContent = 'Processing...';
+            body.innerHTML = `<div class="wait-msg"><div class="spinner"></div> Sending request to API...</div>`;
+        } else if (state === 'success') {
+            dot.className = 'rdot ok';
+            label.textContent = 'Response · 200 OK';
+            body.innerHTML = `<pre>${colorJSON(content)}</pre>`;
+        } else {
+            dot.className = 'rdot err';
+            label.textContent = 'Error';
+            body.innerHTML = `<span class="jerr"><i class="fas fa-circle-exclamation"></i> ${content}</span>`;
+        }
+        panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+
+    function copyResult() {
+        if (lastJSON) {
+            navigator.clipboard.writeText(JSON.stringify(lastJSON, null, 2)).then(() => {
+                const btn = document.querySelector('.result-copy');
+                btn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => btn.innerHTML = '<i class="fas fa-copy"></i>', 1500);
+            });
+        }
+    }
+
+    /* API calls */
+    async function call(action) {
+        const token = document.getElementById('global-token').value.trim();
+        showResult('loading');
+
+        const payload = { access_token: token };
+
+        switch(action) {
+            case 'send_otp':
+                payload.email = document.getElementById('otp-email').value; break;
+            case 'verify_otp':
+                payload.email = document.getElementById('otp-email').value;
+                payload.code = document.getElementById('otp-code').value; break;
+            case 'verify_identity':
+                payload.email = document.getElementById('vi-email').value;
+                const otp = document.getElementById('vi-otp').value;
+                const pass = document.getElementById('vi-pass').value;
+                if (otp) payload.otp = otp;
+                if (pass) payload.secondary_password = pass; break;
+            case 'eat_to_token':
+                payload.eat_token = document.getElementById('eat-token').value;
+                delete payload.access_token; break;
+            case 'create_bind_request':
+                payload.email = document.getElementById('bind-email').value;
+                payload.verifier_token = document.getElementById('bind-verifier').value;
+                payload.secondary_password = document.getElementById('bind-pass').value; break;
+            case 'create_unbind_request':
+                payload.identity_token = document.getElementById('unbind-identity').value; break;
+            case 'create_rebind_request':
+                payload.identity_token = document.getElementById('rebind-identity').value;
+                payload.email = document.getElementById('rebind-email').value;
+                payload.verifier_token = document.getElementById('rebind-verifier').value; break;
+        }
+
+        try {
+            const res = await fetch(`${API}/${action}`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            lastJSON = data;
+            showResult('success', data);
+        } catch(e) {
+            showResult('error', 'Connection failed. Make sure Python server is running on port 5000.<br><small style="color:var(--text-muted)">Run: python app.py</small>');
+        }
+    }
+
+    /* Guide accordion */
+    function toggleGuide(id) {
+        const body = document.getElementById('body-' + id);
+        const chevron = document.getElementById('chevron-' + id);
+        const isOpen = body.classList.toggle('open');
+        chevron.classList.toggle('open', isOpen);
+    }
+
+    /* Guide tabs */
+    function switchGuideTab(id, el) {
+        const parent = el.closest('.guide-body');
+        parent.querySelectorAll('.guide-tab').forEach(t => t.classList.remove('active'));
+        parent.querySelectorAll('.guide-content').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+        document.getElementById('tab-' + id).classList.add('active');
+    }
+</script>
+</body>
+</html>
